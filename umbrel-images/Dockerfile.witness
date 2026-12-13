@@ -1,0 +1,15 @@
+# Lightning Stream 0.2.19 by Lazarus (git.lazarus-xbt.xyz/AwokenLazarus/Lightning-Stream, commit 580735448807),
+# image xbt-anchor-witness: the files of ghcr.io/awokenlazarus/xbt-anchor-witness:0.1.0-580735448807 as packed in Lazarus's signed StartOS
+# package 0.2.19 (the registry copy is gone); metadata from that package and the original container/Dockerfile.
+FROM scratch
+ARG TARGETARCH
+ADD rootfs/${TARGETARCH}/witness.tar /
+ENV PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ENV XBT_DATA_DIR="/data"
+ENV XBT_MODE="production"
+WORKDIR /
+USER xbt-anchor-witness
+HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 CMD ["/usr/bin/xbt-anchor-witness", "healthcheck"]
+ENTRYPOINT ["/usr/bin/xbt-anchor-witness"]
+CMD ["serve"]
+LABEL org.opencontainers.image.version="0.1.0-580735448807"
